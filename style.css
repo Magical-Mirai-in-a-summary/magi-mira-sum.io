@@ -23,6 +23,7 @@ nav {
 nav ul {
     display: flex;
     flex-direction: row;
+    
     gap: 8px;
 }
 
