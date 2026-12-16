@@ -1,0 +1,51 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hero{
+    background-image: url(./assets/hero_bg.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+nav {
+    position: fixed;
+    bottom: 1em;
+    background: red;
+    border-radius: 10px;
+    margin: 0.5em;
+    width: 100%;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+nav li {
+    list-style: none;
+}
+
+section{
+    height: 64em;
+}
+
+.nav_img img {
+    width: 64px;
+    height: auto;
+}
+
+h1{
+    color: #B0EBEC;
+}
+
+button{
+    padding: 16px;
+    background-color: #DC317C;
+    border: none;
+    border-radius: 32px;
+}
