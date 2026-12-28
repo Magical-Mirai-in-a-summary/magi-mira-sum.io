@@ -1,7 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,700;1,700&display=swap');
+
+.poppins-light {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    font-family: Poppins;
+    font-size: 14px;
+}
+
+section {
+    height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
 }
 
 .hero{
@@ -18,21 +43,31 @@ nav {
     border-radius: 10px;
     margin: 0.5em;
     width: 100%;
+    z-index: 10;
 }
 
-nav ul {
-    display: flex;
+nav button {
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked ~ .nav__list {
+  display: flex;
+}
+
+.menu_boutons img {
+    width: 32px;
+    height: auto;
+}
+
+.nav__list {
+    display: none;
     flex-direction: row;
-    
+
     gap: 8px;
 }
 
 nav li {
     list-style: none;
-}
-
-section{
-    height: 64em;
 }
 
 .nav_img img {
@@ -49,4 +84,94 @@ button{
     background-color: #DC317C;
     border: none;
     border-radius: 32px;
+}
+
+.magical_mirai {
+    display: flex;  
+    flex-direction: column;
+    align-items: center;
+}
+
+.magical_mirai_logo img {
+    width: 24em;
+    height: auto;
+    padding: 1em 0;
+}
+
+.person_infos img {
+    width: 64px;
+    height: auto;
+} 
+
+.main_illustration img {
+    width: 32em;
+    height: auto;
+}
+
+.container {
+    display: flex;
+    gap: 2em;
+    justify-content: space-evenly;
+
+}
+
+.main_illustration {
+    position: relative;
+    bottom: 4em;
+}
+
+.persons {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.person_infos {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+}
+
+.person_infos p {
+    max-width: 16em;
+}
+
+.setlist {
+    overflow-y: scroll;
+    height: 20em;
+}
+
+.song_infos img {
+    width: 64px;
+    height: auto;
+}
+
+.song_infos {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+
+.setlist a {
+    background: grey;
+    border-radius: 50%;
+    width: 2em;
+    height: 2em;
+    text-decoration: none;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+
+.setlist a:hover {
+    scale: 1.05;
+}
+
+.song_producer {
+
 }
