@@ -36,23 +36,44 @@ section {
     background-position: center;
 }
 
+.hero img {
+    width: auto;
+    height: 90vh;
+    position: absolute;
+    bottom: -16px;
+    left: 8%;
+}
+
 nav {
     position: fixed;
     bottom: 1em;
-    background: red;
+    background: gray;
+    padding: 0.5em;
     border-radius: 10px;
     margin: 0.5em;
-    width: 100%;
+    width: fit-content;
     z-index: 10;
+    display: flex;
+    gap: 1em;
+    align-items: center;
 }
 
-nav button {
+nav menu_boutons {
     cursor: pointer;
 }
 
-input[type="checkbox"]:checked ~ .nav__list {
+input[type="checkbox"] {
+  display: none;
+}
+
+#test:checked ~ .nav__list {
   display: flex;
 }
+
+/* .nav__list * {
+    width: 0;
+    height: 0;
+} */
 
 .menu_boutons img {
     width: 32px;
@@ -60,26 +81,56 @@ input[type="checkbox"]:checked ~ .nav__list {
 }
 
 .nav__list {
+    transition: ease;
     display: none;
     flex-direction: row;
 
-    gap: 8px;
+    gap: 2em;
 }
 
-nav li {
+.nav__list li {
     list-style: none;
+    border-radius: 10px;
+    border: 2.5px solid white;
+    background: white;
+    width: 64px;
+    height: 64px;
+}
+
+.nav_img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav_img figure {
+    position: relative;
+}
+
+.nav_img figcaption {
+    position: absolute;
+    background: black;
+    padding: 0.3em;
+    border-radius: 25px;
+    bottom: 0;
 }
 
 .nav_img img {
-    width: 64px;
-    height: auto;
+    width: 100%;
+    object-fit: cover;
+    height: 100%;
+}
+
+.nav__list a {
+    text-decoration: none;
+    color: white;
 }
 
 h1{
     color: #B0EBEC;
 }
 
-button{
+.menu_boutons{
     padding: 16px;
     background-color: #DC317C;
     border: none;
@@ -144,6 +195,7 @@ button{
 .song_infos img {
     width: 64px;
     height: auto;
+    object-fit: cover;
 }
 
 .song_infos {
@@ -172,6 +224,85 @@ button{
     scale: 1.05;
 }
 
-.song_producer {
-
+.mm2013 {
+    background-image: url(./assets/MM_2013/background.png);
+    background-size: cover;
 }
+
+.mm2014 {
+    background-image: url(./assets/MM_2014/background.jpg);
+    background-size: cover;
+    color: white;
+}
+
+.mm2015 {
+    background-color: #eee;
+    background-image: url(./assets/MM_2015/bubbles.png);
+    background-size: cover;
+}
+
+.mm2016 {
+    background-image: url(./assets/MM_2016/background.jpg);
+    background-repeat: repeat;
+}
+
+.mm2017 {
+    background-image: url(./assets/MM_2017/background.jpg);
+    background-size: cover;
+}
+
+.mm2018 {
+    background-image: url(./assets/MM_2018/background.jpg);
+    background-size: cover;
+}
+
+.mm2019 {
+    background-image: url(./assets/MM_2019/background.jpg);
+    background-size: cover;
+    color: white;
+}
+
+.mm2020 {
+    background-image: url(./assets/MM_2020/index_main_osaka_bg.jpg);
+    background-size: cover;
+    color: white;
+}
+
+.mm2021 {
+    background-image: url(./assets/MM_2021/background.jpg);
+    background-size: cover;
+    color: white;
+}
+
+
+.mm2022 {
+    background-image: url(./assets/MM_2022/background.jpg);
+    background-size: cover;
+    color: white;
+}
+
+
+.mm2023 {
+    background-image: url(./assets/MM_2023/background.jpg);
+    background-size: cover;
+    color: white;
+}
+
+.mm2024 {
+    background-image: url(./assets/MM_2024/background.jpg);
+    background-size: cover;
+}
+
+.mm2025 {
+    background-image: url(./assets/MM_2025/background.webp);
+    background-size: cover;
+    color: white;
+}
+
+.mm2026 {
+    background-image: url(./assets/MM_2026/background.webp);
+    background-size: cover;
+}
+
+
+
