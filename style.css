@@ -1,6 +1,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,700;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alumni+Sans+SC:ital,wght@0,100..900;1,100..900&display=swap');
+
+.alumni-sans-sc-bold {
+  font-family: "Alumni Sans SC", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+@keyframes text_animation {
+    from {
+        transform: translateX(-39%);
+    }
+    to {
+        transform: translateX(70%);
+    }
+}
+
+
+@keyframes image_movement {
+    0% {
+        transform: translateY(1%);
+    }
+
+    50% {
+        transform: translateY(-1%);
+    }
+
+    100% {
+        transform: translateY(1%);
+    }
+}
+
+@keyframes img_rotate {
+    from {
+        rotate: 0deg;
+    }
+    to {
+        rotate: 360deg;
+    }
+}
+
+h1 {
+    display: none;
+}
 
 .poppins-light {
   font-family: "Poppins", sans-serif;
@@ -34,24 +78,79 @@ section {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.hero figure::before,
+.hero figure::after {
+    position: absolute;
+    top: 8%;
+    font-family: "Alumni Sans SC", sans-serif;
+    font-weight: 800;
+    font-size: 6em;
+    color: #B0EBEC;
+}
+
+.hero figure::before {
+    content: "TOUTES LES AU MÊME";
+    width: 4em;
+    right: 70%;
+    text-align: left;
+}
+
+.hero figure::after {
+    content: "MAGICAL MIRAI ENDROIT";
+    width: 5em;
+    left: 70%;
+    text-align: right;
+}
+
+.hero figure {
+    position: relative;
+    width: fit-content; 
 }
 
 .hero img {
     width: auto;
     height: 90vh;
-    position: absolute;
-    bottom: -16px;
-    left: 8%;
+    display: block;
+}
+
+header nav {
+    left: 0;
+    max-width: calc(100% - 1em);
+}
+
+header .menu_boutons,
+header .nav__list li {
+    flex-shrink: 0;
+}
+
+header .nav__list {
+    width: auto;
+    max-width: 64em;
+    min-width: 0;
+}
+
+.last_item {
+    display: flex;
+}
+
+.last_item a[href="./a_propos.html"] {
+    color: black;
+    text-align: center;
 }
 
 nav {
     position: fixed;
     bottom: 1em;
-    background: gray;
     padding: 0.5em;
     border-radius: 10px;
     margin: 0.5em;
-    width: fit-content;
     z-index: 10;
     display: flex;
     gap: 1em;
@@ -63,17 +162,12 @@ nav menu_boutons {
 }
 
 input[type="checkbox"] {
-  display: none;
+    display: none;
 }
 
 #test:checked ~ .nav__list {
-  display: flex;
+  transform: translateX(0%);
 }
-
-/* .nav__list * {
-    width: 0;
-    height: 0;
-} */
 
 .menu_boutons img {
     width: 32px;
@@ -82,10 +176,16 @@ input[type="checkbox"] {
 
 .nav__list {
     transition: ease;
-    display: none;
+    display: flex;
     flex-direction: row;
-
+    background: grey;
+    padding: 1em;
+    border-radius: 10px;
     gap: 2em;
+    transition: 0.3s ease;
+    transform: translateX(150%);
+    overflow-x: scroll;
+    width: 64em;
 }
 
 .nav__list li {
@@ -93,8 +193,8 @@ input[type="checkbox"] {
     border-radius: 10px;
     border: 2.5px solid white;
     background: white;
-    width: 64px;
-    height: 64px;
+    width: 4em;
+    height: 4em;
 }
 
 .nav_img {
@@ -116,9 +216,9 @@ input[type="checkbox"] {
 }
 
 .nav_img img {
-    width: 100%;
+    width: 4em;
     object-fit: cover;
-    height: 100%;
+    height: 4em;
 }
 
 .nav__list a {
@@ -130,45 +230,116 @@ h1{
     color: #B0EBEC;
 }
 
+.cta_button {
+    padding: 16px;
+    background-color: #DC317C;
+    border: none;
+    border-radius: 25px;
+    width: 8em;
+    height: 4em;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    margin-right: 3em;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.cta_button:hover {
+    border: 2px solid #B0EBEC ;
+    box-shadow: 0px 5px 10px #3affa6;
+}
+
 .menu_boutons{
     padding: 16px;
     background-color: #DC317C;
     border: none;
-    border-radius: 32px;
+    border-radius: 10px;
+    width: 4em;
+    height: 4em;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.menu_boutons > svg {
+    transition: 0.6s;
+    position: absolute;
+}
+
+.nav_cross {
+    opacity: 0;
+}
+
+#test:checked ~ label .nav_menu {
+  rotate: 180deg;
+  opacity: 0;
+}
+
+#test:checked ~ label .nav_cross {
+  rotate: -180deg;
+  opacity: 1;
 }
 
 .magical_mirai {
     display: flex;  
     flex-direction: column;
     align-items: center;
+    position: relative;
 }
 
 .magical_mirai_logo img {
     width: 24em;
     height: auto;
     padding: 1em 0;
+    position: relative;
+    z-index: 10;
 }
 
 .person_infos img {
     width: 64px;
-    height: auto;
+    height: 64px;
+    border-radius: 50%;
+
 } 
 
 .main_illustration img {
     width: 32em;
     height: auto;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 0;
+    padding-left: 1em;
+    animation: image_movement infinite 5s;
+}
+
+.reverse img{
+    right: 0;
+    left: unset;
+    padding-right: 1em;
 }
 
 .container {
     display: flex;
-    gap: 2em;
-    justify-content: space-evenly;
-
+    gap: 4em;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    padding-right: 3em;
 }
 
-.main_illustration {
+.cont_reverse {
+    padding-left: unset;
+    flex-direction: row-reverse;
+    padding-left: 3em;
+}
+
+.persons, .setlist {
     position: relative;
-    bottom: 4em;
 }
 
 .persons {
@@ -190,11 +361,40 @@ h1{
 .setlist {
     overflow-y: scroll;
     height: 20em;
+    background: gainsboro;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    width: 24em;
+    color: black;
+}
+
+.setlist ol {
+    list-style: none;
+    counter-reset: titre;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+}
+
+.song_infos::before {
+    counter-increment: titre;
+    content: counter(titre);
+    width: 2em;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.song_infos figure {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
 }
 
 .song_infos img {
     width: 64px;
-    height: auto;
+    height: 64px;
     object-fit: cover;
 }
 
@@ -203,10 +403,27 @@ h1{
     align-items: center;
     gap: 1em;
     justify-content: space-between;
-    padding: 0 10px;
+    transition: 0.3s ease;
+    padding-right: 1em;
+}
+
+.song_infos:hover {
+    background: rgb(139, 139, 139);
+}
+
+.song_infos dl {
+    flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.song_infos dt {
+    animation: text_animation infinite 10s ease-in;
+    width: 20em;
 }
 
 .setlist a {
+    flex-shrink: 0;
     background: grey;
     border-radius: 50%;
     width: 2em;
@@ -221,7 +438,11 @@ h1{
 
 
 .setlist a:hover {
-    scale: 1.05;
+    scale: 1.1;
+}
+
+.infos {
+    display: contents;
 }
 
 .mm2013 {
@@ -235,15 +456,32 @@ h1{
     color: white;
 }
 
+.mm2014 .main_illustration img {
+    width: 48em;
+}
+
 .mm2015 {
     background-color: #eee;
-    background-image: url(./assets/MM_2015/bubbles.png);
+    background-image: url(./assets/MM_2015/bg_suiteki.png);
     background-size: cover;
 }
+
+.mm2015 .main_illustration img {
+    width: 38em;
+}
+
+.elements_background {
+    position: absolute;
+}
+
 
 .mm2016 {
     background-image: url(./assets/MM_2016/background.jpg);
     background-repeat: repeat;
+}
+
+.mm2016 .main_illustration img {
+    width: 52em;
 }
 
 .mm2017 {
@@ -251,10 +489,19 @@ h1{
     background-size: cover;
 }
 
+.mm2017 .main_illustration img {
+    width: 48em;
+}
+
 .mm2018 {
     background-image: url(./assets/MM_2018/background.jpg);
     background-size: cover;
 }
+
+.mm2018 .main_illustration img {
+    width: 38em;
+}
+
 
 .mm2019 {
     background-image: url(./assets/MM_2019/background.jpg);
@@ -262,11 +509,21 @@ h1{
     color: white;
 }
 
+.mm2019 .main_illustration img {
+    width: 48em;
+}
+
+
 .mm2020 {
     background-image: url(./assets/MM_2020/index_main_osaka_bg.jpg);
     background-size: cover;
     color: white;
 }
+
+.mm2020 .main_illustration img {
+    width: 38em;
+}
+
 
 .mm2021 {
     background-image: url(./assets/MM_2021/background.jpg);
@@ -274,13 +531,19 @@ h1{
     color: white;
 }
 
+.mm2021 .main_illustration img {
+    width: 52em;
+}
 
 .mm2022 {
     background-image: url(./assets/MM_2022/background.jpg);
     background-size: cover;
-    color: white;
 }
 
+
+.mm2022 .main_illustration img {
+    width: 52em;
+}
 
 .mm2023 {
     background-image: url(./assets/MM_2023/background.jpg);
@@ -288,9 +551,26 @@ h1{
     color: white;
 }
 
+.mm2023 .elements_background {
+    display: flex; 
+    gap: 16em;
+    flex-wrap: wrap;
+    padding: 2em;
+}
+
+.mm2023 .elements_background img {
+    width: 8em;
+    height: 8em;
+    animation: img_rotate infinite 30s;
+}
+
 .mm2024 {
     background-image: url(./assets/MM_2024/background.jpg);
     background-size: cover;
+}
+
+.mm2024 .main_illustration img {
+    width: 46em;
 }
 
 .mm2025 {
@@ -299,10 +579,99 @@ h1{
     color: white;
 }
 
+.mm2025 .main_illustration img {
+    width: 50em;
+}
+
 .mm2026 {
     background-image: url(./assets/MM_2026/background.webp);
     background-size: cover;
 }
 
+.mm2026 .main_illustration img {
+    width: 46em;
+}
+
+.site_footer {
+    scroll-snap-align: end;
+    background: grey;
+    color: white;
+    text-align: center;
+    padding: 2em 1em 7em;
+}
+
+.site_footer a {
+    color: #B0EBEC;
+    margin: 0 0.5em;
+}
 
 
+.site_footer nav {
+    position: static;
+    display: block;
+    margin: 1em 0 0;
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .container, .cont_reverse {
+        height: auto;
+        margin: 1em 0;
+        padding: 0;
+    }
+
+    .cont_reverse {
+        flex-direction: unset;
+    }
+
+    .infos {
+        display: flex;
+        align-items: center;
+        gap: 2em;
+        width: 100%;
+        padding: 0 1em 1em;
+        overflow-x: auto;
+        position: relative;
+        z-index: 12;
+    }
+
+    .infos > * {
+        flex-shrink: 0;
+    }
+
+    .setlist {
+        width: min(24em, 85vw);
+    }
+
+    .magical_mirai .main_illustration img {
+        left: 50%;
+        right: auto;
+        padding: 0;
+        translate: -50% 0;
+    }
+
+    .magical_mirai {
+        overflow: hidden;
+    }
+
+    .hero figure::after, .hero figure::before{
+        all: unset;
+    }
+
+    .hero h1 {
+        font-family: "Alumni Sans SC", sans-serif;
+        font-weight: 800;
+        font-size: 4em;
+        color: #B0EBEC;
+        text-align: center;
+        display: block;
+        position: absolute;
+        top: 0;
+        z-index: 12;
+        padding: 0.2em;
+    }
+
+    .cta_button {
+        z-index: 12;
+    }
+}
